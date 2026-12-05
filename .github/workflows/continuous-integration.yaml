@@ -36,16 +36,16 @@ jobs:
           - highest
         include:
           - php-version: '8.4'
-            symfony-version: '8.1.*'
+            symfony-version: '8.2.*'
             dependency-versions: highest
           - php-version: '8.5'
-            symfony-version: '8.1.*'
+            symfony-version: '8.2.*'
             dependency-versions: highest
           - php-version: '8.6'
-            symfony-version: '8.1.*'
+            symfony-version: '8.2.*'
             dependency-versions: highest
           - php-version: '8.5'
-            symfony-version: '8.2.*@dev'
+            symfony-version: '8.3.*@dev'
             dependency-versions: highest
             continue-on-error: true
           - php-version: '8.2'
