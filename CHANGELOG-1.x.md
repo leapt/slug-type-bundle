@@ -1,3 +1,8 @@
+1.6.1
+-----
+
+* Fix AssetMapper detection with Symfony 8.2, where AssetMapper ships its own bundle
+
 1.6.0
 -----
 

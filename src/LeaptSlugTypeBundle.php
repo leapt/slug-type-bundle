@@ -33,8 +33,12 @@ class LeaptSlugTypeBundle extends AbstractBundle
         }
 
         $bundlesMetadata = $builder->getParameter('kernel.bundles_metadata');
-        \assert(\is_array($bundlesMetadata));
+        if (!\is_array($bundlesMetadata) || !isset($bundlesMetadata['FrameworkBundle'])) {
+            return false;
+        }
 
-        return is_file($bundlesMetadata['FrameworkBundle']['path'] . '/Resources/config/asset_mapper.php');
+        // Since Symfony 8.2, AssetMapper ships its own bundle. Before, FrameworkBundle configured it.
+        return isset($bundlesMetadata['AssetMapperBundle'])
+            || is_file($bundlesMetadata['FrameworkBundle']['path'] . '/Resources/config/asset_mapper.php');
     }
 }
